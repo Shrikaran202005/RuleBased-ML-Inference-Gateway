@@ -1,0 +1,13 @@
+?start: element
+?element: "<" NAME ">" content "</" NAME ">"
+        | "<" NAME "/>"
+
+?content: (element | TEXT)*
+
+%import common.CNAME -> NAME
+%import common.WS
+%import common.ESCAPED_STRING
+%import common._STRING_ESC_INNER
+%ignore WS
+
+TEXT: /[^<]+/
